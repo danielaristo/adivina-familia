@@ -44,6 +44,7 @@ main{gap:10px;padding-top:10px}
 #seg{font:700 2.2rem Georgia,serif;min-width:2.2em}
 #barra{flex:1;height:14px;background:#ffffff22;border-radius:8px;overflow:hidden}
 #barra i{display:block;height:100%;background:var(--oro)}
+input.nom{width:100%;box-sizing:border-box;font:inherit;font-size:22px;padding:11px 16px;border:0;border-radius:12px;background:var(--crema);color:var(--tinta);-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -53,7 +54,7 @@ main{gap:10px;padding-top:10px}
 <section id="setup" class="fila">
   <p><span id="cuantas"></span> preguntas. <b>Ronda 1:</b> cada una se ve 20 segundos y los equipos anotan. <b>Ronda 2:</b> se ven las respuestas y se marcan los aciertos.</p>
   <div class="fila"><label>¿Cuántos equipos? <select id="cEq"></select></label><button class="sec" onclick="sortear()">🎲 Sortear nombres</button></div>
-  <textarea id="names" aria-label="Equipos, un nombre por línea" placeholder="Un equipo por línea"></textarea>
+  <div id="names" style="width:100%;display:grid;gap:8px"></div>
   <div id="err" style="width:100%;color:#ffb4a8"></div>
   <button onclick="empezar()">Empezar</button>
 </section>
@@ -114,10 +115,17 @@ const mezcla=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("cEq").innerHTML=[2,3,4,5,6,7,8,9].map(n=>`<option${n===4?" selected":""}>${n}</option>`).join("");
 $("cuantas").textContent=PREGUNTAS.length;
-function sortear(){$("names").value=mezcla(NOMBRES).slice(0,+$("cEq").value).join("\n")}
+const campos=()=>[...document.querySelectorAll("input.nom")];
+function casillas(){
+  const antes=campos().map(c=>c.value);
+  $("names").innerHTML=Array.from({length:+$("cEq").value},(_,i)=>`<input class="nom" maxlength="30" autocomplete="off" aria-label="Nombre del equipo ${i+1}" placeholder="Nombre del equipo ${i+1}">`).join("");
+  campos().forEach((c,i)=>c.value=antes[i]||"");
+}
+$("cEq").onchange=casillas;casillas();
+function sortear(){const m=mezcla(NOMBRES);campos().forEach((c,i)=>c.value=m[i])}
 function empezar(){
   try{ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();ACTX.resume()}catch(e){}
-  const n=$("names").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const n=campos().map(c=>c.value.trim()).filter(Boolean);
   if(n.length<2){$("err").textContent="Escribe o sortea al menos 2 equipos.";return}
   $("err").textContent="";
   G={eq:n,i:0,modo:1,orden:PREGUNTAS.map((_,i)=>i),visto:[],aciertos:PREGUNTAS.map(()=>[])};pintar();

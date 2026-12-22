@@ -45,6 +45,14 @@ main{gap:10px;padding-top:10px}
 #barra{flex:1;height:14px;background:#ffffff22;border-radius:8px;overflow:hidden}
 #barra i{display:block;height:100%;background:var(--oro)}
 input.nom{width:100%;box-sizing:border-box;font:inherit;font-size:22px;padding:11px 16px;border:0;border-radius:12px;background:var(--crema);color:var(--tinta);-webkit-user-select:text;user-select:text}
+/* imágenes grandes: el marco toma todo el alto que sobra */
+#juego:not(.hide){display:flex!important;flex-direction:column;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px)}
+#juego>*{flex:none}
+#juego>#marco{flex:1 0 240px;height:auto;position:relative}
+#marco img,#marco .color{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
+#marco img.silueta{top:5%;left:5%;width:90%;height:90%}
+#marco .emoji{font-size:clamp(5rem,22vw,12rem)}
+#marco .texto{font-size:clamp(2.4rem,8vw,4.4rem)}
 </style>
 </head>
 <body>

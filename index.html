@@ -53,6 +53,7 @@ input.nom{width:100%;box-sizing:border-box;font:inherit;font-size:22px;padding:1
 #marco img.silueta{top:5%;left:5%;width:90%;height:90%}
 #marco .emoji{font-size:clamp(5rem,22vw,12rem)}
 #marco .texto{font-size:clamp(2.4rem,8vw,4.4rem)}
+#num{align-self:center;min-width:104px;padding:0 18px;border-radius:60px;background:var(--oro);color:var(--verde);font:700 76px/104px Georgia,serif}
 </style>
 </head>
 <body>
@@ -69,6 +70,7 @@ input.nom{width:100%;box-sizing:border-box;font:inherit;font-size:22px;padding:1
 
 <section id="juego" class="hide" style="display:grid;gap:12px">
   <div id="fase"></div>
+  <div id="num" aria-label="Número de la pregunta"></div>
   <div id="preg"></div>
   <div id="marco"></div>
   <div id="reloj" class="hide"><div id="seg"></div><div id="barra"><i></i></div></div>
@@ -196,7 +198,7 @@ function pintar(){
     return;
   }
   const p=PREGUNTAS[G.orden[G.i]],visto=!!G.visto[G.i],m=$("marco");
-  $("fase").textContent=`${G.modo===1?"Ronda 1":"Respuestas"} · ${G.i+1} de ${PREGUNTAS.length} · ${p.c}`;$("preg").textContent=p.q;
+  $("fase").textContent=`${G.modo===1?"Ronda 1":"Respuestas"} · ${G.i+1} de ${PREGUNTAS.length} · ${p.c}`;$("preg").textContent=p.q;$("num").textContent=G.i+1;
   if(m.dataset.n!==String(G.orden[G.i])){m.dataset.n=G.orden[G.i];m.innerHTML=escena(p)}
   $("resp").textContent=visto?p.a:"";
   $("ayuda").classList.toggle("hide",!visto);
